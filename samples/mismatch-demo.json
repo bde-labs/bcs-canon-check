@@ -1,0 +1,17 @@
+{
+  "types": {},
+  "cases": [
+    {
+      "id": "ok-bool",
+      "type": "bool",
+      "hex": "01",
+      "expect": "ok"
+    },
+    {
+      "id": "unexpected-bool",
+      "type": "bool",
+      "hex": "02",
+      "expect": "ok"
+    }
+  ]
+}
