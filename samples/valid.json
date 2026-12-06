@@ -1,0 +1,200 @@
+{
+  "types": {
+    "OptU8": {
+      "option": "u8"
+    },
+    "VecU16": {
+      "vec": "u16"
+    },
+    "ArrU16x3": {
+      "array": [
+        "u16",
+        3
+      ]
+    },
+    "PairI8Str": {
+      "tuple": [
+        "i8",
+        "string"
+      ]
+    },
+    "EnumE": {
+      "enum": [
+        [
+          "A",
+          "u16"
+        ],
+        [
+          "B",
+          "u8"
+        ],
+        [
+          "C",
+          "string"
+        ]
+      ]
+    },
+    "MapU8U8": {
+      "map": [
+        "u8",
+        "u8"
+      ]
+    },
+    "MyStruct": {
+      "struct": [
+        [
+          "a",
+          "bool"
+        ],
+        [
+          "b",
+          "bytes"
+        ],
+        [
+          "c",
+          "string"
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "bool-false",
+      "type": "bool",
+      "hex": "00",
+      "expect": "ok"
+    },
+    {
+      "id": "bool-true",
+      "type": "bool",
+      "hex": "01",
+      "expect": "ok"
+    },
+    {
+      "id": "u8-max",
+      "type": "u8",
+      "hex": "ff",
+      "expect": "ok"
+    },
+    {
+      "id": "u16-4660",
+      "type": "u16",
+      "hex": "34 12",
+      "expect": "ok"
+    },
+    {
+      "id": "u32-305419896",
+      "type": "u32",
+      "hex": "78 56 34 12",
+      "expect": "ok"
+    },
+    {
+      "id": "u64-one",
+      "type": "u64",
+      "hex": "01 00 00 00 00 00 00 00",
+      "expect": "ok"
+    },
+    {
+      "id": "u128-one",
+      "type": "u128",
+      "hex": "01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00",
+      "expect": "ok"
+    },
+    {
+      "id": "i8-neg1",
+      "type": "i8",
+      "hex": "ff",
+      "expect": "ok"
+    },
+    {
+      "id": "i16-neg4660",
+      "type": "i16",
+      "hex": "cc ed",
+      "expect": "ok"
+    },
+    {
+      "id": "i32-neg1",
+      "type": "i32",
+      "hex": "ff ff ff ff ",
+      "expect": "ok"
+    },
+    {
+      "id": "i64-neg1",
+      "type": "i64",
+      "hex": "ff ff ff ff ff ff ff ff ",
+      "expect": "ok"
+    },
+    {
+      "id": "i128-neg1",
+      "type": "i128",
+      "hex": "ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ",
+      "expect": "ok"
+    },
+    {
+      "id": "opt-some-8",
+      "type": "OptU8",
+      "hex": "01 08",
+      "expect": "ok"
+    },
+    {
+      "id": "opt-none",
+      "type": "OptU8",
+      "hex": "00",
+      "expect": "ok"
+    },
+    {
+      "id": "vec-u16-1-2",
+      "type": "VecU16",
+      "hex": "02 01 00 02 00",
+      "expect": "ok"
+    },
+    {
+      "id": "arr-u16-3",
+      "type": "ArrU16x3",
+      "hex": "01 00 02 00 03 00",
+      "expect": "ok"
+    },
+    {
+      "id": "tuple-neg1-diem",
+      "type": "PairI8Str",
+      "hex": "ff 04 64 69 65 6d",
+      "expect": "ok"
+    },
+    {
+      "id": "enum-v0-8000",
+      "type": "EnumE",
+      "hex": "00 40 1f",
+      "expect": "ok"
+    },
+    {
+      "id": "enum-v1-255",
+      "type": "EnumE",
+      "hex": "01 ff",
+      "expect": "ok"
+    },
+    {
+      "id": "enum-v2-e",
+      "type": "EnumE",
+      "hex": "02 01 65",
+      "expect": "ok"
+    },
+    {
+      "id": "map-a-b-c-d-e-f",
+      "type": "MapU8U8",
+      "hex": "03 61 62 63 64 65 66",
+      "expect": "ok"
+    },
+    {
+      "id": "utf8-24-bytes",
+      "type": "string",
+      "hex": "18 c3 a7 c3 a5 e2 88 9e e2 89 a0 c2 a2 c3 b5 c3 9f e2 88 82 c6 92 e2 88 ab",
+      "expect": "ok"
+    },
+    {
+      "id": "struct-basic",
+      "type": "MyStruct",
+      "hex": "01 02 c0 de 01 61",
+      "expect": "ok"
+    }
+  ]
+}

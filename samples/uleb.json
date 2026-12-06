@@ -1,0 +1,88 @@
+{
+  "types": {
+    "VecU8": {
+      "vec": "u8"
+    },
+    "VecUnit": {
+      "vec": {
+        "tuple": []
+      }
+    },
+    "SingleEnum": {
+      "enum": [
+        [
+          "Only",
+          null
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "canon-1-ok",
+      "type": "VecU8",
+      "hex": "01 aa",
+      "expect": "ok"
+    },
+    {
+      "id": "canon-1-eof",
+      "type": "VecU8",
+      "hex": "01",
+      "expect": "eof"
+    },
+    {
+      "id": "canon-128-eof",
+      "type": "VecU8",
+      "hex": "80 01",
+      "expect": "eof"
+    },
+    {
+      "id": "canon-16384-eof",
+      "type": "VecU8",
+      "hex": "80 80 01",
+      "expect": "eof"
+    },
+    {
+      "id": "canon-9487-unit-ok",
+      "type": "VecUnit",
+      "hex": "8f 4a",
+      "expect": "ok"
+    },
+    {
+      "id": "canon-u32max-enum-index",
+      "type": "SingleEnum",
+      "hex": "ff ff ff ff 0f",
+      "expect": "enum-index"
+    },
+    {
+      "id": "canon-u32max-vec-maxlen",
+      "type": "VecU8",
+      "hex": "ff ff ff ff 0f",
+      "expect": "max-length"
+    },
+    {
+      "id": "reject-noncanon-80-00",
+      "type": "VecU8",
+      "hex": "80 00",
+      "expect": "uleb-noncanonical"
+    },
+    {
+      "id": "reject-overflow-2p32",
+      "type": "VecU8",
+      "hex": "80 80 80 80 10",
+      "expect": "uleb-overflow"
+    },
+    {
+      "id": "reject-overflow-6byte",
+      "type": "VecU8",
+      "hex": "80 80 80 80 80 01",
+      "expect": "uleb-overflow"
+    },
+    {
+      "id": "reject-maxlen-2p31",
+      "type": "VecU8",
+      "hex": "80 80 80 80 08",
+      "expect": "max-length"
+    }
+  ]
+}

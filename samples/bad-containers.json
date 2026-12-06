@@ -1,0 +1,110 @@
+{
+  "types": {
+    "OptU8": {
+      "option": "u8"
+    },
+    "VecU16": {
+      "vec": "u16"
+    },
+    "ArrU16x3": {
+      "array": [
+        "u16",
+        3
+      ]
+    },
+    "PairI8Str": {
+      "tuple": [
+        "i8",
+        "string"
+      ]
+    },
+    "EnumE": {
+      "enum": [
+        [
+          "A",
+          "u16"
+        ],
+        [
+          "B",
+          "u8"
+        ],
+        [
+          "C",
+          "string"
+        ]
+      ]
+    },
+    "MapU8U8": {
+      "map": [
+        "u8",
+        "u8"
+      ]
+    },
+    "MyStruct": {
+      "struct": [
+        [
+          "a",
+          "bool"
+        ],
+        [
+          "b",
+          "bytes"
+        ],
+        [
+          "c",
+          "string"
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "bad-bool-02",
+      "type": "bool",
+      "hex": "02",
+      "expect": "bool"
+    },
+    {
+      "id": "bad-opt-tag-02",
+      "type": "OptU8",
+      "hex": "02 08",
+      "expect": "option-tag"
+    },
+    {
+      "id": "bad-enum-tag-03",
+      "type": "EnumE",
+      "hex": "03",
+      "expect": "enum-index"
+    },
+    {
+      "id": "bad-map-unsorted",
+      "type": "MapU8U8",
+      "hex": "03 63 64 61 62 65 66",
+      "expect": "map-order"
+    },
+    {
+      "id": "bad-map-duplicate",
+      "type": "MapU8U8",
+      "hex": "02 61 62 61 63",
+      "expect": "map-order"
+    },
+    {
+      "id": "bad-opt-trailing",
+      "type": "OptU8",
+      "hex": "01 08 00",
+      "expect": "trailing"
+    },
+    {
+      "id": "bad-utf8",
+      "type": "string",
+      "hex": "02 c3 28",
+      "expect": "utf8"
+    },
+    {
+      "id": "bad-string-eof",
+      "type": "string",
+      "hex": "04 61 62",
+      "expect": "eof"
+    }
+  ]
+}
